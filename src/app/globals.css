@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --font-fraunces: "Fraunces";
+  --font-jakarta: "Plus Jakarta Sans";
+}
+
+@theme inline {
+  --color-primary: #234e46;
+  --color-primary-dark: #1a3b35;
+  --color-accent: #c86d44;
+  --color-accent-hover: #a95632;
+  --color-bg-main: #f9f7f3;
+  --color-bg-secondary: #efece6;
+  --color-ink: #1f2927;
+  --color-ink-muted: #4a5552;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f9f7f3;
+  color: #1f2927;
+}
+
+body {
+  background-color: #f9f7f3;
+  color: #1f2927;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(35, 78, 70, 0.16);
+  color: #1f2927;
+}
+
+.font-editorial {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-variation-settings: "opsz" 72, "SOFT" 50;
+}
