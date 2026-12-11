@@ -17,7 +17,7 @@ export const CLINIC = {
   hoursSaturday: "Sábados: 08h às 16h",
   hoursShort: "Seg a Sex até 21h • Sáb até 16h",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "5562999990000",
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "5562991874598",
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL || "https://aurisodontologia.com.br",
   legal: {

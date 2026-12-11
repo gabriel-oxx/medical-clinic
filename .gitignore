@@ -23,6 +23,10 @@ yarn-error.log*
 .env*
 !.env.example
 
+# hubspot cli config (contains portal credentials)
+hubspot.config.yml
+archived.hubspot.config.yml
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
