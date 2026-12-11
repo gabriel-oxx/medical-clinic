@@ -60,6 +60,7 @@ export function LeadCaptureForm() {
   const startedRef = useRef(false);
 
   const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [tratamento, setTratamento] = useState<TreatmentFocus>("implantes");
   const [modalidade, setModalidade] = useState<string>("particular");
@@ -170,6 +171,7 @@ export function LeadCaptureForm() {
     const payload = {
       lead: {
         nome: nome.trim(),
+        email: email.trim(),
         whatsapp: `+55${digits}`,
         tratamento_interesse:
           tratamento === "implantes"
@@ -206,11 +208,15 @@ export function LeadCaptureForm() {
       }
 
       const firstName = nome.trim().split(/\s+/)[0] || "";
-      const params = new URLSearchParams({
-        tratamento,
-        nome: firstName,
-      });
-      router.push(`/obrigado?${params.toString()}`);
+      try {
+        window.sessionStorage.setItem(
+          "auris_last_lead",
+          JSON.stringify({ nome: firstName, tratamento })
+        );
+      } catch {
+        // Ignore storage errors
+      }
+      router.push("/obrigado");
     } catch {
       setErrorMsg(
         "Erro de conexão ao enviar sua solicitação. Você também pode falar direto no WhatsApp abaixo."
@@ -221,6 +227,7 @@ export function LeadCaptureForm() {
 
   return (
     <form
+      method="post"
       onSubmit={handleSubmit}
       onFocus={trackFormStart}
       noValidate
@@ -244,6 +251,27 @@ export function LeadCaptureForm() {
               placeholder="Como podemos chamar você?"
               value={nome}
               onChange={(e) => setNome(e.target.value)}
+              className="w-full rounded-xl border border-[#234E46]/18 bg-[#F9F7F3] px-4 py-3 text-base text-[#1F2927] placeholder:text-[#4A5552]/65 transition-colors focus:border-[#234E46] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#234E46]/15"
+            />
+          </div>
+
+          <div>
+htmlFor="lead-email"
+            <label
+              htmlFor="lead-email"
+              className="mb-1.5 block text-sm font-semibold text-[#1F2927]"
+            >
+              Seu e-mail <span className="text-[#A95632]">*</span>
+            </label>
+            <input
+              id="lead-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="Qual é seu e-mail?"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full rounded-xl border border-[#234E46]/18 bg-[#F9F7F3] px-4 py-3 text-base text-[#1F2927] placeholder:text-[#4A5552]/65 transition-colors focus:border-[#234E46] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#234E46]/15"
             />
           </div>
